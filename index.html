@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit V. Patil | Brand Strategy Portfolio</title>
+    <!-- Google Fonts for Nothing Aesthetic: DotGothic16 for headings, Inter for body -->
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-primary: #FFFFFF;
+            --text-secondary: #888888;
+            --accent-red: #E02424;
+            --widget-bg: rgba(255, 255, 255, 0.03);
+            --widget-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+
+        /* Typography */
+        h1, h2, h3, .dot-font {
+            font-family: 'DotGothic16', sans-serif;
+            text-transform: uppercase;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .accent {
+            color: var(--accent-red);
+        }
+
+        /* Custom Cursor */
+        .cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-red);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s;
+        }
+
+        /* Layout & Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 32px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--widget-border);
+        }
+
+        .logo {
+            font-size: 24px;
+            letter-spacing: 4px;
+        }
+
+        .contact-info a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0;
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 80px);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* Bento Box Grid (Nothing OS Widget Style) */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            padding-bottom: 120px;
+        }
+
+        .widget {
+            background: var(--widget-bg);
+            border: 1px solid var(--widget-border);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .widget.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .widget:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .col-span-12 { grid-column: span 12; }
+        .col-span-8 { grid-column: span 8; }
+        .col-span-4 { grid-column: span 4; }
+        .col-span-6 { grid-column: span 6; }
+
+        .widget h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            border-bottom: 1px dashed var(--widget-border);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .widget-title {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .widget-meta {
+            font-size: 14px;
+            color: var(--accent-red);
+            margin-bottom: 16px;
+            font-family: 'DotGothic16', sans-serif;
+        }
+
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skills-list li {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid var(--widget-border);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--widget-border);
+            font-family: 'DotGothic16', sans-serif;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .col-span-8, .col-span-4, .col-span-6 {
+                grid-column: span 12;
+            }
+            .hero { padding: 80px 0; }
+            nav { flex-direction: column; gap: 16px; }
+            .contact-info a { margin: 0 12px; }
+            * { cursor: auto; } /* Disable custom cursor on mobile */
+            .cursor-dot, .cursor-outline { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Interactive Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo dot-font">R.V.P<span class="accent">_</span></div>
+            <div class="contact-info dot-font">
+                <a href="mailto:rohitvijaypatil2@gmail.com" class="hover-target">EMAIL</a>
+                <a href="https://linkedin.com/in/rohitpatil2" target="_blank" class="hover-target">LINKEDIN</a>
+                <a href="tel:+918169585896" class="hover-target">+91 8169585896</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>TECHNOLOGY SHOULD<br>MAKE YOU FEEL <span class="accent">SOMETHING.</span></h1>
+            <p>I am Rohit V. Patil, a Brand Strategy Professional with 6 years of experience architecting full-funnel brand and marketing campaigns. I build brand strategies that move people — not just metrics.</p>
+        </section>
+
+        <!-- Bento Grid Experience & Skills -->
+        <section class="bento-grid">
+            
+            <!-- Education / Highlight Widget -->
+            <div class="widget col-span-4">
+                <h3>( ACADEMIC_EXCELLENCE )</h3>
+                <div class="widget-title">MSc Strategic Marketing</div>
+                <div class="widget-meta">Cranfield University | Sep 2022 - Jun 2024</div>
+                <p>Director's Award Winner 2024 — the highest distinction awarded across the cohort for outstanding strategic marketing excellence.</p>
+                <br>
+                <div class="widget-title">B.Tech, Civil Engineering</div>
+                <div class="widget-meta">MIT WPU | Jul 2018 - Jul 2022</div>
+            </div>
+
+            <!-- Core Experience 1 -->
+            <div class="widget col-span-8">
+                <h3>( PROFESSIONAL_IMPACT )</h3>
+                <div class="widget-title">Retail Manager @ Foot Asylum</div>
+                <div class="widget-meta">Milton Keynes, UK | Nov 2022 - Apr 2024</div>
+                <p>Architected and delivered integrated brand campaigns across paid, owned, and earned channels that drove 28% year-on-year revenue growth.</p>
+                <br>
+                <p>Developed end-to-end campaign strategy from ideation through execution: defined target audiences, USPs, and built structured rollout plans. Identified and engaged influencers aligned with brand vision, managing seeding programs that generated organic buzz.</p>
+            </div>
+
+            <!-- Core Experience 2 -->
+            <div class="widget col-span-6">
+                <h3>( BRAND_STRATEGY )</h3>
+                <div class="widget-title">Brand Strategy Lead @ TEFAL - Group SEB</div>
+                <div class="widget-meta">Marketing Consultancy | May - Jul 2023</div>
+                <p>Developed a 360-degree integrated brand strategy across all distribution channels using perceptual mapping, delivering a 30% simulated brand visibility uplift.</p>
+            </div>
+
+            <!-- Entrepreneurial Experience -->
+            <div class="widget col-span-6">
+                <h3>( ENTREPRENEURIAL_DRIVE )</h3>
+                <div class="widget-title">Co-Founder & Head of Brand Strategy</div>
+                <div class="widget-meta">ABRO Merchandise | Nov 2018 - Aug 2022</div>
+                <p>Founded a youth-centric brand and events startup; built an integrated brand strategy delivering GBP 35,000 in merchandise sales over 4 years — demonstrating full-stack brand ownership.</p>
+            </div>
+
+            <!-- Skills Widget -->
+            <div class="widget col-span-12">
+                <h3>( CORE_COMPETENCIES )</h3>
+                <ul class="skills-list">
+                    <li>Campaign Strategy & Execution</li>
+                    <li>Influencer & Partner Activation</li>
+                    <li>Brand Strategy & Positioning</li>
+                    <li>E-commerce & Marketplace Optimization</li>
+                    <li>CRM & Performance Analytics</li>
+                    <li>AI Tools: ChatGPT, Midjourney, Jasper</li>
+                    <li>Google Ads | Meta Ads | LinkedIn Ads</li>
+                    <li>Cross-functional Coordination</li>
+                </ul>
+            </div>
+
+        </section>
+    </div>
+
+    <footer>
+        <p>DESIGNED FOR NOTHING_ // ROHIT V. PATIL // 2026</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Custom Cursor Logic
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+        const hoverTargets = document.querySelectorAll('.hover-target, .widget, a');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Adding a slight delay to the outline for a smooth trailing effect
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover effect for interactive elements
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.backgroundColor = 'rgba(224, 36, 36, 0.1)';
+                cursorOutline.style.borderColor = 'transparent';
+            });
+            target.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.backgroundColor = 'transparent';
+                cursorOutline.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+            });
+        });
+
+        // Scroll Reveal Logic for Widgets
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100); // Staggered fade-in effect
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.widget').forEach(widget => {
+            observer.observe(widget);
+        });
+    </script>
+</body>
+</html>
